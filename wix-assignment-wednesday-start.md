@@ -52,6 +52,9 @@ Can an agent check "delivered by tomorrow" for, say, picture frames? Mostly no: 
 ## FIRST THING: ask about your notebook diagram
 You drew a diagram in your notebook on Monday. Start by describing it (or photographing it) so the demo follows it.
 
+## Demo business: fitness studio (chosen Wednesday)
+A Pilates or fitness studio on Wix Bookings, picked over a restaurant and a toy shop: one booking shows both problems (live slot = A, member pack and price = B).
+
 ## The demo direction (decided at the end of Monday)
 These two core problems are the ones worth solving. The prototype shows the **business owner's view in Wix**, for example a gym or a toy store:
 - **Discoverable with live data (problem A):** what the owner can now control. For example, which classes, products, stock, prices and delivery options AI agents can see live, and which assistants can see them.
