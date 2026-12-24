@@ -6,7 +6,7 @@
 <title>Echo for Dan's Couch Care</title>
 <meta name="claude:search" content="A clickable concept prototype of a business dashboard page for Echo, an AI agent that collects verified reviews from customers through their AI assistants. The owner switches Echo on, sets channels, timing, asks and compensation limits, chats with Echo about why some customers don't answer, and reads a report on which methods work. Clean white dashboard with a blue accent, settings on the left and a chat on the right.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light only;
 --bg:#f4f6fa;--card:#fff;--ink:#0f1a2a;--mute:#5b6676;
@@ -58,13 +58,13 @@ main h1{margin-bottom:-14px}
 .dot{width:10px;height:10px;border-radius:50%;background:#fff;flex:none;animation:p 1.6s infinite}
 @keyframes p{50%{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.dot,.typing i{animation:none}}
-h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:500;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 10px;font-weight:300;letter-spacing:-.01em}
 .lead{color:var(--mute);margin:0 0 24px;max-width:66ch}
 .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-h2{font-size:20px;margin:0 0 4px}
-h3{font-size:15px;margin:0 0 10px}
+h2{font-size:20px;margin:0 0 4px;font-weight:400}
+h3{font-size:15px;margin:0 0 10px;font-weight:500}
 .sub{color:var(--mute);font-size:14px;margin:0 0 16px}
 .optin{display:flex;gap:16px;align-items:flex-start;padding:16px;border-radius:12px;background:var(--blue-soft)}
 .optin p{margin:4px 0 0;font-size:14px;color:var(--mute)}
@@ -104,7 +104,7 @@ td select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--lin
 .m.e{background:var(--blue-soft);border-bottom-left-radius:4px}
 .m.d{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
 .m.note{align-self:center;background:none;color:var(--mute);font-size:13px;padding:2px}
-.m b{font-weight:600}
+.m b{font-weight:500}
 .typing{display:flex;gap:4px;padding:14px}
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:t 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
@@ -121,7 +121,7 @@ form button{border:0;background:var(--blue);color:#fff;border-radius:999px;paddi
 /* report */
 .report{margin-top:20px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:8px 0 0}
-.kpi strong{display:block;font-size:clamp(30px,4vw,40px);line-height:1.05;font-weight:700}
+.kpi strong{display:block;font-size:clamp(30px,4vw,40px);line-height:1.05;font-weight:300}
 .kpi strong.hi{color:var(--blue)}
 .kpi span{font-size:14px;color:var(--mute)}
 .bars{display:grid;gap:14px}
@@ -129,13 +129,13 @@ form button{border:0;background:var(--blue);color:#fff;border-radius:999px;paddi
 .bar small{display:block;color:var(--mute);font-size:13px}
 .track{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
 .track i{display:block;height:100%;background:var(--blue);border-radius:999px}
-.bar b{text-align:right}
+.bar b{text-align:right;font-weight:400}
 @media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 3.2em}.track{grid-column:1/-1;grid-row:2}}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-top:26px}
 .funnel{display:grid;gap:6px}
 .fs{margin:0 auto;background:var(--blue);color:#fff;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;font-size:14px;min-width:180px}
 .fs.lt{background:var(--blue-soft);color:var(--ink)}
-.fs b{font-weight:700;white-space:nowrap}
+.fs b{font-weight:400;white-space:nowrap}
 .kind .track i{background:#1aa36b}
 .kind.c .track i{background:#f59e0b}
 .split{display:flex;gap:4px;border-radius:12px;overflow:hidden;margin-bottom:10px}
@@ -158,6 +158,7 @@ details table{margin-top:12px}
 .key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 12px;vertical-align:middle}
 .kb{background:var(--blue)}.kr{background:#1aa36b;border-radius:50%}
 .scope{font-size:16px;margin:4px 0 0}
+b{font-weight:500}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 28px}
 </style>
 </head>
