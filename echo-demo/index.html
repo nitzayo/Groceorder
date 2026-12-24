@@ -201,7 +201,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 28px}
 
   <section aria-labelledby="setH">
     <h2 id="setH">Rules</h2>
-    <p class="sub">Echo only acts within these rules. Set them here, or just tell Echo in the chat, like "only ask each customer once".</p>
+    <p class="sub">Echo only acts within these rules.</p>
     <div class="optin">
       <button class="sw" id="optin" role="switch" aria-checked="true" aria-label="Echo on"></button>
       <div><b id="optTitle">Echo is on</b>
@@ -358,7 +358,7 @@ const svcQ=[
  {e:["Do you clean at the customer's home, or pick the rug up?"],q:["We pick it up and bring it back."]},
  {e:["So I'll wait until it's back and they've walked on it. What do customers worry about most with rugs?"],q:["Colors fading and the smell."]},
  {e:["Got it. I'll ask 2 days after the rug is returned, and ask about the colors and the smell. I've added rug cleaning to your rules."],q:[]}];
-const starters=["I now offer rug cleaning.","Only ask each customer once.","Also reach customers on WhatsApp.","Cap compensation at $20."];
+const starters=["I now offer rug cleaning."];
 const used=new Set();
 function showQuick(){
   log.querySelectorAll('.replies').forEach(r=>r.remove());
@@ -388,8 +388,6 @@ function reply(text){
   add('d',text.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'));
   if(svc>=0&&svc<svcQ.length-1){svc++;echo(svcQ[svc].e,()=>{if(svc===svcQ.length-1){svcDone=true;svc=-1;addSvc();}showQuick();});return;}
   if(/new service|rug|carpet|i now offer|we now offer/i.test(text)){svc=0;echo(svcQ[0].e,showQuick);return;}
-  const r=rule(text);
-  if(r){echo([r],showQuick);return;}
   step++;
   if(script[step])echo(script[step].e,showQuick);
   else echo(["Got it, I'll use that."],()=>{quick.innerHTML='';});
