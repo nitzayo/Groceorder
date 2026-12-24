@@ -18,7 +18,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-header{background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:8px 16px;font-size:14px}
+header{position:sticky;top:0;z-index:5;height:52px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:8px 16px;font-size:14px}
 .biz{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:8px;padding:6px 12px;font-weight:500}
 .biz::after{content:"⌄";color:var(--mute)}
 .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
@@ -27,8 +27,8 @@ header nav{display:flex;align-items:center;gap:18px}
 .srch{margin-left:auto;flex:0 1 420px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;color:var(--mute)}
 .me{width:28px;height:28px;font-size:13px;background:#f97316;color:#fff}
 @media(max-width:900px){header nav,.srch{display:none}.me{margin-left:auto}}
-.app{display:grid;grid-template-columns:248px minmax(0,1fr);align-items:start}
-aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:10px 12px 16px;font-size:14px}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr) 380px;align-items:start}
+aside{position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:10px 12px 16px;font-size:14px}
 aside ul{list-style:none;margin:0;padding:0}
 .qa{display:flex;justify-content:space-between;padding:8px 8px 12px;border-bottom:1px solid var(--line);font-weight:500}
 .setup{padding:14px 8px;border-bottom:1px solid var(--line);margin-bottom:10px}
@@ -48,8 +48,10 @@ aside hr{border:0;border-top:1px solid var(--line);margin:10px 0}
 .new{font-style:normal;font-size:12px;font-weight:500;background:#ffb77a;color:#4a2400;border-radius:4px;padding:0 6px}
 .new.sale{background:#c9f27a;color:#24410a}
 .cnt{font-style:normal;font-size:11px;background:var(--ink);color:var(--card);border-radius:999px;width:18px;height:18px;display:grid;place-items:center}
+@media(max-width:1180px){.app{grid-template-columns:248px minmax(0,1fr)}.chat{grid-column:1/-1;position:static!important;height:640px!important;border-top:1px solid var(--line)}}
 @media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}aside{display:none}}
-main{max-width:1240px;width:100%;margin:0 auto;padding:24px max(16px,3vw) 40px}
+main{max-width:1100px;width:100%;margin:0 auto;padding:24px max(16px,3vw) 40px;display:grid;gap:20px}
+main h1{margin-bottom:-14px}
 .alert{display:flex;align-items:center;gap:12px;background:var(--blue);color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:22px}
 .alert p{margin:0;flex:1}
 .alert button{background:#fff;color:var(--blue);border:0;border-radius:999px;padding:8px 18px;font-weight:600;min-height:40px}
@@ -91,8 +93,8 @@ td{padding:8px 8px 8px 0;border-top:1px solid var(--line)}
 td select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .lock{font-size:13px;color:var(--mute)}
 /* chat */
-.chat{display:flex;flex-direction:column;height:min(720px,calc(100vh - 40px));position:sticky;top:20px;padding:0;overflow:hidden}
-@media(max-width:900px){.chat{position:static;height:640px}}
+.chat{display:flex;flex-direction:column;height:calc(100vh - 52px);position:sticky;top:52px;padding:0;overflow:hidden;border:0;border-left:1px solid var(--line);border-radius:0}
+
 .chead{display:flex;gap:12px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
 .chead .av{background:var(--blue);color:#fff}
 .chead p{margin:0;font-size:13px;color:var(--mute)}
@@ -118,7 +120,7 @@ form button{border:0;background:var(--blue);color:#fff;border-radius:999px;paddi
 .anywhere{margin:0;padding:0 20px 16px;font-size:13px;color:var(--mute)}
 /* report */
 .report{margin-top:20px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:8px 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:8px 0 0}
 .kpi strong{display:block;font-size:clamp(30px,4vw,40px);line-height:1.05;font-weight:700}
 .kpi strong.hi{color:var(--blue)}
 .kpi span{font-size:14px;color:var(--mute)}
@@ -136,6 +138,22 @@ form button{border:0;background:var(--blue);color:#fff;border-radius:999px;paddi
 .fs b{font-weight:700;white-space:nowrap}
 .kind .track i{background:#1aa36b}
 .kind.c .track i{background:#f59e0b}
+.split{display:flex;gap:4px;border-radius:12px;overflow:hidden;margin-bottom:10px}
+.split div{background:var(--line);padding:14px 16px;display:grid}
+.split .ai{background:var(--blue);color:#fff}
+.split b{font-size:clamp(22px,3vw,30px);line-height:1.1}
+.split span{font-size:14px}
+.askb{display:flex;align-items:center;gap:10px;margin:12px 16px 0;padding:10px 12px;border-radius:12px;background:var(--blue);color:#fff;font-size:14px}
+.askb span:nth-child(2){flex:1;font-weight:600}
+.askb button{background:#fff;color:var(--blue);border:0;border-radius:999px;padding:6px 14px;font-weight:600;min-height:36px}
+details summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"›";color:var(--mute);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+details summary h3{margin:0}
+details summary small{color:var(--mute);font-size:13px}
+details table{margin-top:12px}
+.chip.other{border-style:dashed;color:var(--mute)}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 28px}
 </style>
 </head>
@@ -153,74 +171,74 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 28px}
   <ul id="side"></ul>
 </aside>
 <main>
-  <div class="alert" id="alert"><span class="dot"></span><p><b>Echo would like to talk to you.</b> It found something about your reviews.</p><button id="openChat" type="button">Open chat</button></div>
-
   <h1>Echo, your review agent</h1>
   <p class="lead">Echo asks your customers how the job went, through the AI assistants they already use, and turns their answers into verified reviews. You decide what it may do in your name.</p>
 
-  <div class="grid">
-    <section aria-labelledby="setH">
-      <h2 id="setH">Rules</h2>
-      <p class="sub">Echo only acts within these rules. Set them here, or just tell Echo in the chat, like "only ask each customer once".</p>
+  <section aria-labelledby="scopeH">
+    <h2 id="scopeH">Your customers</h2>
+    <p class="sub">Orders in the last 30 days · sample data</p>
+    <div class="split">
+      <div style="flex:88"><b>88 · 63%</b><span>booked directly</span></div>
+      <div class="ai" style="flex:52"><b>52 · 37%</b><span>through an AI assistant</span></div>
+    </div>
+    <p class="lock">Echo works only with the 52 orders that came through AI assistants. Everything below is about them.</p>
+  </section>
 
-      <div class="optin">
-        <button class="sw" id="optin" role="switch" aria-checked="true" aria-label="Echo on"></button>
-        <div>
-          <b id="optTitle">Echo is on</b>
-          <p id="optText">Echo asks customers who booked through an AI assistant for feedback, in your name. Reviews are published only with the customer's OK. Criticism comes to you privately.</p>
-        </div>
-      </div>
-
-      <div class="rules" id="rules">
-        <div class="block">
-          <h3>Where Echo may reach customers</h3>
-          <div class="chips" id="channels"></div>
-          <p class="lock">Email is on by default. Add others only if your customers expect them.</p>
-        </div>
-
-        <div class="block">
-          <h3>Per service</h3>
-          <table>
-            <thead><tr><th>Service</th><th>Ask after</th><th>Free fix if unhappy</th></tr></thead>
-            <tbody id="timing"></tbody>
-          </table>
-        </div>
-
-        <div class="block">
-          <h3>How often and what to offer</h3>
-          <div class="row"><span>Asks per customer<small>Echo never asks more than this per order</small></span>
-            <div class="step"><button type="button" id="askMinus" aria-label="Fewer asks">−</button><output id="asks">2</output><button type="button" id="askPlus" aria-label="More asks">+</button></div></div>
-          <div class="row"><span>Maximum compensation<small>Discount Echo may offer, per order</small></span>
-            <div class="step"><button type="button" id="compMinus" aria-label="Lower">−</button><output id="comp">$30</output><button type="button" id="compPlus" aria-label="Higher">+</button></div></div>
-        </div>
-
-        <div class="block">
-          <h3>What Echo may say</h3>
-          <div class="row"><span>Ask its own follow-up questions<small>Free-form, based on what the customer says</small></span>
-            <button class="sw" id="followup" role="switch" aria-checked="true" aria-label="Follow-up questions"></button></div>
-          <div class="row"><span>Publish a review<small>Always only with the customer's OK</small></span>
-            <button class="sw" role="switch" aria-checked="true" aria-label="Publish with OK" disabled></button></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="chat" id="chat" aria-labelledby="chatH">
-      <div class="chead"><div class="av">E</div><div><b id="chatH">Echo</b><p><span class="live">●</span> Working on 23 open jobs</p></div></div>
-      <div class="log" id="log" aria-live="polite"></div>
-      <div class="quick" id="quick"></div>
-      <form id="form"><input id="msg" placeholder="Message Echo, change a rule or add a service" aria-label="Message Echo" autocomplete="off"><button type="submit">Send</button></form>
-      <p class="anywhere">* You can also talk to Echo from any AI assistant you use. Just ask it to reach Echo for Dan's Couch Care.</p>
-    </section>
-  </div>
-
-  <section class="report" aria-labelledby="repH">
-    <h2 id="repH">How Echo gets feedback</h2>
-    <p class="sub">Last 30 days, orders placed through AI assistants · sample data</p>
+  <section aria-labelledby="kpiH">
+    <h2 id="kpiH">What Echo brought you</h2>
     <div class="kpis">
-      <div class="kpi"><strong class="hi">79% · 41</strong><span>of AI-assistant orders reviewed (41 of 52 jobs), 41 verified reviews collected</span></div>
-      <div class="kpi"><strong>2.3×</strong><span>verified reviews vs. your usual review flow</span></div>
+      <div class="kpi"><strong class="hi">79% · 41</strong><span>AI-assistant orders reviewed with Echo (41 of 52)</span></div>
+      <div class="kpi"><strong>16% · 14</strong><span>direct orders reviewed with your usual flow (14 of 88)</span></div>
       <div class="kpi"><strong>6</strong><span>private notes for you</span></div>
     </div>
+  </section>
+
+  <section aria-labelledby="setH">
+    <h2 id="setH">Rules</h2>
+    <p class="sub">Echo only acts within these rules. Set them here, or just tell Echo in the chat, like "only ask each customer once".</p>
+    <div class="optin">
+      <button class="sw" id="optin" role="switch" aria-checked="true" aria-label="Echo on"></button>
+      <div><b id="optTitle">Echo is on</b>
+      <p id="optText">Echo asks customers who booked through an AI assistant for feedback, in your name. Reviews are published only with the customer's OK. Criticism comes to you privately.</p></div>
+    </div>
+    <div class="rules" id="rules">
+      <div class="block">
+        <h3>Where Echo may reach customers</h3>
+        <div class="chips" id="channels"></div>
+        <p class="lock">Email is on by default. Add others only if your customers expect them. More channels can be added under Other.</p>
+      </div>
+      <div class="block">
+        <h3>How often and what to offer</h3>
+        <div class="row"><span>Asks per customer<small>Echo never asks more than this per order</small></span>
+          <div class="step"><button type="button" id="askMinus" aria-label="Fewer asks">−</button><output id="asks">2</output><button type="button" id="askPlus" aria-label="More asks">+</button></div></div>
+        <div class="row"><span>Free fix if unhappy<small>Only for jobs up to this price. Echo knows each job's price from your catalog</small></span>
+          <div class="step"><button type="button" id="fixMinus" aria-label="Lower">−</button><output id="fix">$150</output><button type="button" id="fixPlus" aria-label="Higher">+</button></div>
+          <button class="sw" id="refix" role="switch" aria-checked="true" aria-label="Free fix if unhappy"></button></div>
+        <div class="row"><span>Suggest a free revisit<small>A short check-up visit when something isn't right</small></span>
+          <button class="sw" id="revisit" role="switch" aria-checked="false" aria-label="Suggest a free revisit"></button></div>
+        <div class="row"><span>Maximum compensation<small>Discount Echo may offer, per order</small></span>
+          <div class="step"><button type="button" id="compMinus" aria-label="Lower">−</button><output id="comp">$30</output><button type="button" id="compPlus" aria-label="Higher">+</button></div></div>
+      </div>
+      <details class="block" id="perSvc">
+        <summary><h3>Per-service recommendations</h3><small>When Echo asks, for each service</small></summary>
+        <table>
+          <thead><tr><th>Service</th><th>Ask after</th></tr></thead>
+          <tbody id="timing"></tbody>
+        </table>
+      </details>
+      <div class="block">
+        <h3>What Echo may say</h3>
+        <div class="row"><span>Ask its own follow-up questions<small>Free-form, based on what the customer says</small></span>
+          <button class="sw" id="followup" role="switch" aria-checked="true" aria-label="Follow-up questions"></button></div>
+        <div class="row"><span>Publish a review<small>Always only with the customer's OK</small></span>
+          <button class="sw" role="switch" aria-checked="true" aria-label="Publish with OK" disabled></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="repH">
+    <h2 id="repH">How Echo gets feedback</h2>
+    <p class="sub">Last 30 days, orders placed through AI assistants · sample data</p>
     <h3>Answer rate by method</h3>
     <div class="bars" id="bars"></div>
     <h3 style="margin-top:26px">Reviewed by service</h3>
@@ -230,15 +248,24 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 28px}
       <div><h3>Type of feedback</h3><div class="bars" id="kind"></div><p class="lock">A review can hold both praise and criticism, so these don't add up to 100%.</p></div>
     </div>
   </section>
+  <footer>Concept prototype · fictional names and data</footer>
 </main>
+
+<section class="chat" id="chat" aria-labelledby="chatH">
+  <div class="chead"><div class="av">E</div><div><b id="chatH">Echo</b><p><span class="live">●</span> Working on 23 open jobs</p></div></div>
+  <div class="askb" id="askb"><span class="dot"></span><span>Echo would like to ask you something</span><button id="openChat" type="button">Answer</button></div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <form id="form"><input id="msg" placeholder="Message Echo" aria-label="Message Echo" autocomplete="off"><button type="submit">Send</button></form>
+  <p class="anywhere">* You can also talk to Echo from any AI assistant you use. Just ask it to reach Echo for Dan's Couch Care.</p>
+</section>
 </div>
-<footer>Concept prototype · fictional names and data</footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const channels=[["Email",true],["Customer's AI assistant",true],["SMS",false],["WhatsApp",false]];
-const timing=[["Leather restoration","3 days",1],["Fabric couch cleaning","1 day",1],["Stain removal","Same evening",0],["Office couches","2 days",1],["Mattress cleaning","1 day",0]];
+const timing=[["Leather restoration","3 days"],["Fabric couch cleaning","1 day"],["Stain removal","Same evening"],["Office couches","2 days"],["Mattress cleaning","1 day"]];
 const opts=["Same evening","1 day","2 days","3 days","1 week"];
 const bars=[
  ["Asked after first use","waits until the couch is used",82],
@@ -254,9 +281,8 @@ $('side').innerHTML=side.map(s=>{
   if(Array.isArray(s[1]))return `<li class="grp open"><span>${s[0]} ${tag(s[2])}</span><ul>${s[1].map(c=>`<li${c[2]?' class="on"':''}><span>${c[0]} ${tag(c[1])}</span></li>`).join('')}</ul></li>`;
   return `<li${s[1]===1?' class="grp"':''}><span>${s[0]} ${tag(s[2])}</span></li>`;
 }).join('');
-$('channels').innerHTML=channels.map(([n,on],i)=>`<button type="button" class="chip" id="ch${i}" aria-pressed="${on}">${n}</button>`).join('');
-const fixSw=(s,i,on)=>`<td><button class="sw" id="f${i}" role="switch" aria-checked="${!!on}" aria-label="Free fix for ${s}"></button></td>`;
-$('timing').innerHTML=timing.map(([s,t,f],i)=>`<tr><td>${s}</td><td><select id="t${i}" aria-label="${s}">${opts.map(o=>`<option${o===t?' selected':''}>${o}</option>`).join('')}</select></td>${fixSw(s,i,f)}</tr>`).join('');
+$('channels').innerHTML=channels.map(([n,on],i)=>`<button type="button" class="chip" id="ch${i}" aria-pressed="${on}">${n}</button>`).join('')+'<button type="button" class="chip other" id="chOther" title="More channels can be added">+ Other</button>';
+$('timing').innerHTML=timing.map(([s,t],i)=>`<tr><td>${s}</td><td><select id="t${i}" aria-label="${s}">${opts.map(o=>`<option${o===t?' selected':''}>${o}</option>`).join('')}</select></td></tr>`).join('');
 const bySvc=[["Leather restoration",20,20],["Fabric couch cleaning",12,14],["Stain removal",6,8],["Office couches",2,3],["Mattress cleaning",1,7]];
 $('bySvc').innerHTML=bySvc.map(([n,r,t])=>{const v=Math.round(r/t*100);return `<div class="bar"><span>${n}<small>${r} of ${t} jobs reviewed</small></span><div class="track"><i style="width:${v}%"></i></div><b>${v}%</b></div>`}).join('');
 const fun=[["Jobs asked",52,""],["Answered on 1st ask",33,""],["Answered on 2nd ask",8,""],["No answer yet",11,"lt"]];
@@ -266,7 +292,7 @@ $('kind').innerHTML=kind.map(([n,s,v,c])=>{const p=Math.round(v/41*100);return `
 $('bars').innerHTML=bars.map(([n,s,v])=>`<div class="bar"><span>${n}<small>${s}</small></span><div class="track"><i style="width:${v}%"></i></div><b>${v}%</b></div>`).join('');
 
 document.addEventListener('click',e=>{
-  const c=e.target.closest('.chip');if(c)c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');
+  const c=e.target.closest('.chip:not(.other)');if(c)c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');
   const s=e.target.closest('.sw');if(s&&!s.disabled){s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true');if(s.id==='optin')setOpt();}
 });
 function setOpt(){
@@ -279,6 +305,9 @@ let asks=2,comp=30;
 $('askMinus').onclick=()=>{asks=Math.max(1,asks-1);$('asks').value=asks};
 $('askPlus').onclick=()=>{asks=Math.min(4,asks+1);$('asks').value=asks};
 $('compMinus').onclick=()=>{comp=Math.max(0,comp-10);$('comp').value='$'+comp};
+let fix=150;
+$('fixMinus').onclick=()=>{fix=Math.max(50,fix-50);$('fix').value='$'+fix};
+$('fixPlus').onclick=()=>{fix=Math.min(1000,fix+50);$('fix').value='$'+fix};
 $('compPlus').onclick=()=>{comp=Math.min(100,comp+10);$('comp').value='$'+comp};
 
 /* chat script */
@@ -324,8 +353,8 @@ function showQuick(){
 }
 function addSvc(){
   const tb=$('timing'),i=tb.rows.length;
-  tb.insertAdjacentHTML('beforeend',`<tr><td>Rug cleaning <em class="new">NEW</em></td><td><select id="t${i}" aria-label="Rug cleaning">${opts.map(o=>`<option${o==='2 days'?' selected':''}>${o}</option>`).join('')}</select></td>${fixSw('Rug cleaning',i,1)}</tr>`);
-  flash(tb);}
+  tb.insertAdjacentHTML('beforeend',`<tr><td>Rug cleaning <em class="new">NEW</em></td><td><select id="t${i}" aria-label="Rug cleaning">${opts.map(o=>`<option${o==='2 days'?' selected':''}>${o}</option>`).join('')}</select></td></tr>`);
+  $('perSvc').open=true;flash(tb);}
 function flash(el){const r=el.closest('.row,.block');r.classList.toggle('flash',false);void r.offsetWidth;r.classList.add('flash');}
 function rule(t){
   t=t.toLowerCase();
@@ -350,9 +379,9 @@ quick.addEventListener('click',e=>{const b=e.target.closest('button');if(b){used
 log.addEventListener('click',e=>{const b=e.target.closest('.replies button');if(b){b.parentElement.remove();reply(b.textContent);}});
 $('form').addEventListener('submit',e=>{e.preventDefault();const v=$('msg').value.trim();if(!v)return;$('msg').value='';reply(v);});
 let started=false;
-function start(){if(started)return;started=true;$('alert').style.display='none';log.innerHTML='';add('note','Today');echo(script[0].e,showQuick);}
-$('openChat').onclick=()=>{start();$('chat').scrollIntoView({behavior:'smooth',block:'start'});$('msg').focus({preventScroll:true});};
-add('note','Echo has a question for you. Open the chat to start.');
+function start(){if(started)return;started=true;$('askb').style.display='none';log.innerHTML='';add('note','Today');echo(script[0].e,showQuick);}
+$('openChat').onclick=()=>{start();$('msg').focus({preventScroll:true});};
+
 }
 </script>
 </body>
