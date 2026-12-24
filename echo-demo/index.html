@@ -276,7 +276,8 @@ const opts=["Same evening","1 day","2 days","3 days","1 week"];
 const bars=[
  ["Asked after first use","waits until the couch is used",66],
  ["Asking about a specific detail","from the customer's original request via their AI assistant, e.g. \"Did the cat scratches come out?\"",58],
- ["Offering a free fix","when the customer is unsure",52]];
+ ["Offering a free fix or revisit","when the customer is unsure",52],
+ ["Offering a coupon","a discount on the next job, within your limit",44]];
 
 const side=[["Setup"],["Home"],["AI Agents",[["Symphony"],["Marketing Agent"],["SEO Agent","NEW"],["Design Agent","NEW"],["Echo Review Agent","NEW",1]],"NEW"],["Booking Calendar",1],["Sales",1],["Catalog",1],["Staff",1],["Apps",1,"SALE"],"-",["Site & Mobile App",1],["Marketing",1],["Getting Paid",1],["Inbox",0,"#"],["Customers & Leads",1],["Analytics",1],["Automations"],"-",["Settings"],"-",["+ Add More Tools"],["Edit Site"]];
 const tag=t=>t==='#'?'<em class="cnt">1</em>':t?`<em class="new${t==='SALE'?' sale':''}">${t}</em>`:'';
