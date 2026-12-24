@@ -157,6 +157,7 @@ details table{margin-top:12px}
 #trend{width:100%;height:240px;display:block}
 .key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 12px;vertical-align:middle}
 .kb{background:var(--blue)}.kr{background:#1aa36b;border-radius:50%}
+.scope{font-size:16px;margin:4px 0 0}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 28px}
 </style>
 </head>
@@ -179,12 +180,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 28px}
 
   <section aria-labelledby="scopeH">
     <h2 id="scopeH">Your customers</h2>
-    <p class="sub">Orders in the last 30 days</p>
-    <div class="split">
-      <div style="flex:88"><b>88 · 63%</b><span>booked directly</span></div>
-      <div class="ai" style="flex:52"><b>52 · 37%</b><span>through an AI assistant</span></div>
-    </div>
-    <p class="lock">Echo works only with the 52 orders that came through AI assistants. Everything below is about them.</p>
+    <p class="scope">This dashboard covers the <b>52 bookings (37%)</b> made through AI assistants in the last 30 days.</p>
     <h3 style="margin-top:22px">More verified reviews, more AI-assistant bookings</h3>
     <p class="sub" style="margin-bottom:8px">Last 12 weeks. <span class="key kb"></span>AI-assistant bookings per week <span class="key kr"></span>Verified reviews, total</p>
     <svg id="trend" role="img" aria-label="Weekly AI-assistant bookings rise as verified reviews grow after Echo starts"></svg>
